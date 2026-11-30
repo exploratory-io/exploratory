@@ -131,12 +131,13 @@ const lineFixture = (t, version) => {
   return fixture;
 };
 
-test('version line gate: desktop-17.2 accepts 17.2.0 and rejects 0.1.x and 17.3.0', t => {
-  assert.equal(lineFixture(t, '17.2.0').run('desktop-17.2').status, 0);
-  const old = lineFixture(t, '0.1.11').run('desktop-17.2');
+test('version line gate: desktop-17 accepts 17.x and rejects 0.1.x and 18.0.0', t => {
+  assert.equal(lineFixture(t, '17.2.0').run('desktop-17').status, 0);
+  assert.equal(lineFixture(t, '17.3.0').run('desktop-17').status, 0);
+  const old = lineFixture(t, '0.1.11').run('desktop-17');
   assert.equal(old.status, 1, old.stderr);
-  for (const part of ['desktop-17.2', '17.2.', '0.1.11']) assert(old.stderr.includes(part), old.stderr);
-  assert.equal(lineFixture(t, '17.3.0').run('desktop-17.2').status, 1);
+  for (const part of ['desktop-17', '17.<n>.<n>', '0.1.11']) assert(old.stderr.includes(part), old.stderr);
+  assert.equal(lineFixture(t, '18.0.0').run('desktop-17').status, 1);
 });
 
 test('version line gate: main accepts 0.x and rejects 17.2.0', t => {
@@ -155,7 +156,7 @@ test('version line gate: other branches and no branch skip the line check', t =>
 test('version line gate ignores the Server plugin', t => {
   const fixture = lineFixture(t, '17.2.0');
   assert.match(fixture.read(pluginRoots[1] + '/.claude-plugin/plugin.json').version, /^0\./);
-  assert.equal(fixture.run('desktop-17.2').status, 0);
+  assert.equal(fixture.run('desktop-17').status, 0);
 });
 
 test('version-bump workflow runs on main and desktop-* and passes the branch', () => {

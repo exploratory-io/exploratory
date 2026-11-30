@@ -12,7 +12,7 @@
     {
       "name": "exploratory",
       "source": "./plugins/exploratory-desktop",
-      "description": "Work with Exploratory Desktop v17.2.",
+      "description": "Work with Exploratory Desktop v17 (17.2 or later).",
       "version": "17.2.0",
       "category": "data"
     }

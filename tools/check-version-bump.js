@@ -5,10 +5,10 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 const base = process.argv[2] || 'origin/main';
-// The release-line branch the Desktop plugin is published from: desktop-X.Y carries X.Y.n, main carries 0.x. Any other name skips this check.
+// The release-line branch the Desktop plugin is published from: desktop-X carries X.n.n, main carries 0.x. Any other name skips this check.
 const branch = process.argv[3];
-const lineMatch = /^desktop-(\d+)\.(\d+)$/.exec(branch || '');
-const line = lineMatch ? { pattern: new RegExp(`^${lineMatch[1]}\\.${lineMatch[2]}\\.\\d+$`), label: `${lineMatch[1]}.${lineMatch[2]}.<n>` }
+const lineMatch = /^desktop-(\d+)$/.exec(branch || '');
+const line = lineMatch ? { pattern: new RegExp(`^${lineMatch[1]}\\.\\d+\\.\\d+$`), label: `${lineMatch[1]}.<n>.<n>` }
   : (branch === 'main' ? { pattern: /^0\./, label: '0.<x>' } : null);
 const manifests = ['.claude-plugin/plugin.json', '.codex-plugin/plugin.json', '.cursor-plugin/plugin.json', '.antigravity-plugin/plugin.json', 'gemini-extension.json'];
 const marketplaces = ['.claude-plugin/marketplace.json', '.agents/plugins/marketplace.json'];
