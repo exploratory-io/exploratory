@@ -1,5 +1,9 @@
 # Changelog
 
+## Server 0.1.7 - 2026-12-10
+
+- The plugin icon moved to `.claude-plugin/icon.png`, and the unused `assets/logo-plate.png` was removed.
+
 ## Desktop 0.1.10 - 2026-11-25
 
 Codex

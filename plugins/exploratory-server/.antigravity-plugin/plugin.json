@@ -2,9 +2,9 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "exploratory-server",
   "displayName": "Exploratory Server",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Search and read notes, dashboards, charts and data published on Exploratory, query data on the server, and create, update or delete private HTML Pages.",
-  "logo": "assets/icon.png",
+  "logo": ".claude-plugin/icon.png",
   "suggestedPrompts": [
     "List my published content on Exploratory",
     "Summarize the latest sales dashboard on Exploratory",
