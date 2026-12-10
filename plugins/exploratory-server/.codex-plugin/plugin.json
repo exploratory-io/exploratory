@@ -1,6 +1,6 @@
 {
   "name": "exploratory-server",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Search and read notes, dashboards, charts, analytics and data published on Exploratory, and query data on the server. It can also create, update and delete Pages (HTML pages); new Pages are always private.",
   "author": {
     "name": "Exploratory, Inc.",
@@ -34,7 +34,7 @@
     "supportURL": "https://exploratory.io/",
     "privacyPolicyURL": "https://exploratory.io/privacy",
     "termsOfServiceURL": "https://exploratory.io/terms",
-    "composerIcon": "./assets/icon.png",
-    "logo": "./assets/icon.png"
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png"
   }
 }
