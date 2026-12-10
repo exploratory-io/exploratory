@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "exploratory-server",
+  "version": "0.1.8",
+  "description": "Search and read notes, dashboards, charts, analytics and data published on Exploratory, and query data on the server. It can also create, update and delete Pages (HTML pages); new Pages are always private.",
+  "author": {
+    "name": "Exploratory, Inc.",
+    "url": "https://exploratory.io",
+    "email": "support@exploratory.io"
+  },
+  "homepage": "https://exploratory.io",
+  "repository": "https://github.com/exploratory-io/exploratory",
+  "license": "MIT",
+  "keywords": [
+    "exploratory",
+    "mcp",
+    "data",
+    "analytics",
+    "dashboards"
+  ]
+}
