@@ -1,5 +1,10 @@
 # Changelog
 
+## Server 0.1.8 - 2026-12-10
+
+- The plugin folder no longer contains image files. The icon moved to `docs/images/exploratory-server-icon.png`.
+- `plugin.json` and `mcp.json` were added at the plugin root for GitHub Copilot.
+
 ## Server 0.1.7 - 2026-12-10
 
 - The plugin icon moved to `.claude-plugin/icon.png`, and the unused `assets/logo-plate.png` was removed.
