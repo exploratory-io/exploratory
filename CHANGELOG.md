@@ -4,6 +4,17 @@
 
 - The plugin icon moved to `.claude-plugin/icon.png`, and the unused `assets/logo-plate.png` was removed.
 
+## Desktop 0.1.11 - 2026-12-10
+
+Dashboards
+
+- The dashboard guide uses `select_dashboard_parameter`, the Exploratory Desktop v17.2 name of the tool that changes the selected parameter value without changing the saved default. For Desktop v17.1 and earlier, the guide names the v17.1 tool next to it.
+
+Wrangling
+
+- Converting a column's data type is made with `mutate_multiple`, the same step as the Convert Data Type dialog. The wrangling guide says how to pick `fun` (numbers, dates, text, logical) and notes that a single column can take a new column name with `newColumnName`.
+- A date with only a year is written `ymd(., truncated = 2)`, and a factor column becomes numbers with `as.numeric(as.character(.))`.
+
 ## Desktop 0.1.10 - 2026-11-25
 
 Codex

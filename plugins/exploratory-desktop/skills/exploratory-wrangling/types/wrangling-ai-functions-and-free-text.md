@@ -19,4 +19,4 @@ Use tokenization (`do_tokenize` / `do_tokenize_icu`) and word clouds
 **only when word frequency itself is the purpose.** Classification, emotion, and labeling that read the context are
 the job of AI functions.
 
-AI functions are for row values that require reading context (sentiment, classification, translation, summarization or name matching). For deterministic rules such as thresholds or age groups, use mutate or another product command; do not use an AI function.
+AI functions are for row values that require reading context (sentiment, classification, translation, summarization or name matching). For deterministic rules such as thresholds or age groups, use a product command, not an AI function: a column whose value is chosen by a condition is the case_when command (the screen's 「条件を元に計算」), and if_else, ifelse or case_when are not written in a mutate formula.

@@ -88,3 +88,4 @@
    Before publishing, confirm that the target note or dashboard has no unsaved manual edits
    (on R_REQUIRED, open it with open_note, create the rendered output, and call again).
    Check whether something is published and its public URL with list_published.
+   When the result of publish_dashboard has duckdb.chartsToRun, those charts were published with the data of their last run (the same list is in warnings): tell the user to run those charts and publish again. The tool does not run them. duckdb.notChecked lists charts that could not be compared (published as they were); duckdb.queryUpdated lists charts whose query was replaced without changing the numbers on screen.

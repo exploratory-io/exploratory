@@ -9,7 +9,7 @@ exploratory-desktop が使えない・エラーのときは、~/.exploratory・t
 
 ## 作業の要点
 
-始める前に、取り込む元の種類（ファイル・API・OAuth・DB）と、データソースの種類（get_data_source_params の種類一覧）で足りるかを決める。接続を作る・確かめるときは、../exploratory-dashboards/common/dashboard-common.md の Connections の節を読む。
+始める前に、取り込む元の種類（ファイル・API・OAuth・DB）と、データソースの種類（get_data_source_params の種類一覧）で足りるかを決める。画面で取り込めるものは create_data_source の file（Excel は sheet も）か source で渡し、r_script は画面に無いものだけにする。接続を作る・確かめるときは、../exploratory-dashboards/common/dashboard-common.md の Connections の節を読む。
 
 ## 必ず読む節
 

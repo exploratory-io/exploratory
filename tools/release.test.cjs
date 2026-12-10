@@ -24,9 +24,10 @@ const clientManifests = ['.claude-plugin/plugin.json', '.codex-plugin/plugin.jso
 const marketplaceFiles = ['.claude-plugin/marketplace.json', '.agents/plugins/marketplace.json'];
 
 test('each plugin has its own consistent name and version across client manifests', () => {
-  for (const [folder, name, version] of [
-    [pluginRoots[0], 'exploratory', '0.1.10'], [pluginRoots[1], 'exploratory-server', '0.1.7']
-  ]) {
+  // The version is read from the Claude manifest; the loop below checks that every other manifest has the same one.
+  const versionOf = folder => JSON.parse(fs.readFileSync(path.join(repoRoot, folder, '.claude-plugin/plugin.json'), 'utf8')).version;
+  for (const [folder, name] of [[pluginRoots[0], 'exploratory'], [pluginRoots[1], 'exploratory-server']]) {
+    const version = versionOf(folder);
     const files = clientManifests.filter(file => fs.existsSync(path.join(repoRoot, folder, file)));
     assert(files.includes('.claude-plugin/plugin.json') && files.includes('.codex-plugin/plugin.json'));
     for (const file of files) {
@@ -41,12 +42,10 @@ test('each plugin has its own consistent name and version across client manifest
   }
   for (const file of marketplaceFiles) {
     const marketplace = JSON.parse(fs.readFileSync(path.join(repoRoot, file), 'utf8'));
-    assert.equal(marketplace.plugins[0].version, '0.1.10', file);
+    assert.equal(marketplace.plugins[0].version, versionOf(pluginRoots[0]), file);
   }
-  // The README version tables are not read by any client, so nothing else keeps them in step.
-  assert(fs.readFileSync(path.join(root, 'README.md'), 'utf8').includes('(version 0.1.10)'));
-  assert(fs.readFileSync(path.join(repoRoot, 'README.md'), 'utf8').includes('`exploratory` (0.1.10)'));
-  assert(fs.readFileSync(path.join(repoRoot, 'README.ja.md'), 'utf8').includes('`exploratory`（0.1.10）'));
+  // The plugin's own README states the manifest version. The version table of the root README is left to check-version-bump.js.
+  for (const folder of pluginRoots) assert(fs.readFileSync(path.join(repoRoot, folder, 'README.md'), 'utf8').includes(`(version ${versionOf(folder)})`), folder);
   assert.equal(fields.ai_summary.default, 'false');
 });
 
@@ -74,6 +73,15 @@ test('Antigravity registers only the Server URL MCP and has the listing fields',
   assert(manifest.description.length >= 120 && manifest.description.length <= 160, String(manifest.description.length));
   assert(manifest.suggestedPrompts.length <= 3);
   assert(fs.existsSync(path.join(server, manifest.logo)), manifest.logo);
+});
+
+// The Codex listing refuses a short description over 30 characters and a long one over 4000.
+test('the Codex listing descriptions stay within the limits', () => {
+  for (const folder of pluginRoots) {
+    const listing = JSON.parse(fs.readFileSync(path.join(repoRoot, folder, '.codex-plugin/plugin.json'), 'utf8')).interface;
+    assert(Array.from(listing.shortDescription).length <= 30, folder + ' shortDescription: ' + Array.from(listing.shortDescription).length);
+    assert(Array.from(listing.longDescription).length <= 4000, folder + ' longDescription: ' + Array.from(listing.longDescription).length);
+  }
 });
 
 test('all 8 settings combinations use the same policy for native options and environment', () => {
@@ -204,7 +212,7 @@ test('overrides, native options, environment and defaults retain priority and em
 
 test('CLI accepts English and legacy saved values with the same instructions', () => {
   const run = args => execFileSync(process.execPath, [path.join(root, 'tools/render-settings.js'), ...args], {
-    encoding: 'utf8', env: { PATH: process.env.PATH }
+    encoding: 'utf8', env: { PATH: process.env.PATH }, stdio: ['ignore', 'pipe', 'pipe']
   });
   const english = ['--ai-summary', 'true', '--save-comments', 'true', '--review-hook', 'true'];
   const legacy = ['--ai-summary', 'する', '--save-comments', 'する', '--review-hook', '使う'];

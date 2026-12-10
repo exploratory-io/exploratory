@@ -26,7 +26,7 @@
 - `get_guide(topic="chart_update", tool="update_chart")`
 - `get_guide(topic="dashboard", tool="create_dashboard")`
 - `get_guide(topic="dashboard", tool="update_dashboard")`
-- `get_guide(topic="dashboard", tool="set_dashboard_parameter_value")`
+- `get_guide(topic="dashboard", tool="select_dashboard_parameter")`（Desktop 17.1 以前は tool="set_dashboard_parameter_value"）
 - `get_guide(topic="dashboard", tool="validate_dashboard")`
 - `get_guide(topic="dashboard", tool="list_dashboards")`
 - `get_guide(topic="dashboard", tool="get_dashboard")`
