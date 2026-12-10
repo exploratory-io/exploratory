@@ -20,7 +20,7 @@ const repoRoot = path.resolve(__dirname, '..');
 const root = path.join(repoRoot, 'plugins/exploratory-desktop');
 
 const pluginRoots = ['plugins/exploratory-desktop', 'plugins/exploratory-server'];
-const clientManifests = ['.claude-plugin/plugin.json', '.codex-plugin/plugin.json', '.cursor-plugin/plugin.json', '.antigravity-plugin/plugin.json', 'gemini-extension.json'];
+const clientManifests = ['.claude-plugin/plugin.json', '.codex-plugin/plugin.json', '.cursor-plugin/plugin.json', '.antigravity-plugin/plugin.json', 'gemini-extension.json', 'plugin.json'];
 const marketplaceFiles = ['.claude-plugin/marketplace.json', '.agents/plugins/marketplace.json'];
 
 test('each plugin has its own consistent name and version across client manifests', () => {
@@ -72,7 +72,23 @@ test('Antigravity registers only the Server URL MCP and has the listing fields',
   // The marketplace asks for a 120-160 character description and at most 3 suggested prompts.
   assert(manifest.description.length >= 120 && manifest.description.length <= 160, String(manifest.description.length));
   assert(manifest.suggestedPrompts.length <= 3);
-  assert(fs.existsSync(path.join(server, manifest.logo)), manifest.logo);
+  const published = 'https://raw.githubusercontent.com/exploratory-io/exploratory/main/';
+  assert(manifest.logo.startsWith(published), manifest.logo);
+  assert(fs.existsSync(path.join(repoRoot, manifest.logo.slice(published.length))), manifest.logo);
+});
+
+// The Claude directory refuses a version whose plugin folder holds an image or a font it cannot check.
+test('the Server plugin folder holds no image or font files', () => {
+  const files = fs.readdirSync(path.join(repoRoot, 'plugins/exploratory-server'), { recursive: true });
+  assert.deepEqual(files.filter(file => /\.(png|jpe?g|gif|svg|webp|ico|ttf|otf|woff2?)$/i.test(file)), []);
+});
+
+test('GitHub Copilot reads the same Server URL from the root manifests', () => {
+  const server = path.join(repoRoot, 'plugins/exploratory-server');
+  const manifest = JSON.parse(fs.readFileSync(path.join(server, 'plugin.json'), 'utf8'));
+  assert.equal(manifest.$schema, 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json');
+  const config = JSON.parse(fs.readFileSync(path.join(server, 'mcp.json'), 'utf8'));
+  assert.deepEqual(config.mcpServers, { 'exploratory-server': { type: 'streamable-http', url: 'https://exploratory.io/mcp' } });
 });
 
 // The Codex listing refuses a short description over 30 characters and a long one over 4000.
