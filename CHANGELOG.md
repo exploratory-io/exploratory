@@ -1,5 +1,10 @@
 # Changelog
 
+## Desktop 0.1.12 - 2026-12-11
+
+- The README and the Codex plugin description now say that Exploratory Desktop v17.2 places `exploratory-mcp` at `~/.exploratory-mcp/exploratory-mcp` each time it starts. There is no PATH to set, and running Exploratory from the disk image no longer matters.
+- The list of AI tools in System Settings now includes GitHub Copilot.
+
 ## Server 0.1.8 - 2026-12-10
 
 - The plugin folder no longer contains image files. The icon moved to `docs/images/exploratory-server-icon.png`.
