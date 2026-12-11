@@ -89,6 +89,7 @@
 - `get_guide(topic="wrangling", tool="set_step_cache")`
 - `get_guide(topic="wrangling", tool="publish_data_frame")`
 - `get_guide(topic="wrangling", tool="delete_branch")`
+- `get_guide(topic="wrangling", tool="delete_data_frame")`
 - `get_guide(topic="wrangling", tool="execute_r_script")`
 - `get_guide(topic="wrangling", tool="save_result_as_dataframe")`
 - `get_guide(topic="wrangling", tool="get_data_frame")`

@@ -19,6 +19,7 @@ Wrangling
 
 - Converting a column's data type is made with `mutate_multiple`, the same step as the Convert Data Type dialog. The wrangling guide says how to pick `fun` (numbers, dates, text, logical) and notes that a single column can take a new column name with `newColumnName`.
 - A date with only a year is written `ymd(., truncated = 2)`, and a factor column becomes numbers with `as.numeric(as.character(.))`.
+- The tool guide list now includes `delete_data_frame`, the Desktop MCP tool that deletes a data frame the way the screen does.
 
 ## Desktop 0.1.10 - 2026-11-25
 
