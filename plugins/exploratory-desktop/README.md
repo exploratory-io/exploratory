@@ -1,16 +1,16 @@
 # Exploratory Desktop
 
-Create and edit local data frames, wrangling steps, charts, analytics, notes and dashboards through Exploratory Desktop. The plugin name stays `exploratory`; the display name is **Exploratory Desktop** (version 0.1.11).
+Create and edit local data frames, wrangling steps, charts, analytics, notes and dashboards through Exploratory Desktop. The plugin name stays `exploratory`; the display name is **Exploratory Desktop** (version 0.1.12).
 
 ## Requirements and release status
 
-Requires the MCP-enabled Exploratory Desktop v17 or later, signed in and running, with `exploratory-mcp` on the AI client's PATH. Exploratory Desktop v17 or later installs `exploratory-mcp` on the PATH when it starts. The MCP configuration runs `exploratory-mcp` with no arguments; it uses the app's local relay. Installing the plugin does not start the app.
+Requires the MCP-enabled Exploratory Desktop v17 or later, signed in and running. Exploratory Desktop v17 or later places the `exploratory-mcp` command at `~/.exploratory-mcp/exploratory-mcp` each time it starts (on Windows, in `.exploratory-mcp` in your user folder); there is no PATH to set. The MCP configuration runs `exploratory-mcp` with no arguments; it uses the app's local relay. Installing the plugin does not start the app.
 
 Before using Desktop MCP, open Exploratory Desktop **System Settings > MCP / CLI** (システム設定 > MCP / CLI) and turn on the **MCP** switch. To create or change charts, notes and other content, also check **Allow create, edit and delete** (作成、変更、削除を許可する). Both are off by default. Then choose **Save** (保存) at the bottom of the screen; without it, neither setting takes effect.
 
 ## Install
 
-The usual way is **System Settings > MCP / CLI** in Exploratory Desktop: turn on the **MCP** switch, choose **Install** on the row of your AI tool in **Install the Exploratory Desktop plugin**, then choose **Save**. The steps with pictures, and how to install by hand, are in [Install the plugin](https://docs.exploratory.io/en/mcp/desktop/install) ([日本語](https://docs.exploratory.io/ja/mcp/desktop/install)).
+The usual way is **System Settings > MCP / CLI** in Exploratory Desktop: turn on the **MCP** switch, choose **Install** on the row of your AI tool (Claude Code, ChatGPT (Codex), Antigravity, Cursor or GitHub Copilot) in **Install the Exploratory Desktop plugin**, then choose **Save**. The steps with pictures, and how to install by hand, are in [Install the plugin](https://docs.exploratory.io/en/mcp/desktop/install) ([日本語](https://docs.exploratory.io/ja/mcp/desktop/install)).
 
 ### Install from Exploratory's GitHub marketplace
 

@@ -20,7 +20,7 @@
 | プラグイン | プラグイン名 | 入手先 |
 |---|---|---|
 | [Exploratory Server](plugins/exploratory-server/README.md) | `exploratory-server`（0.1.8） | 各 AI クライアントの公式のプラグイン一覧 |
-| [Exploratory Desktop](plugins/exploratory-desktop/README.md) | `exploratory`（0.1.11） | このリポジトリのマーケットプレイス（`exploratory-io/exploratory`） |
+| [Exploratory Desktop](plugins/exploratory-desktop/README.md) | `exploratory`（0.1.12） | このリポジトリのマーケットプレイス（`exploratory-io/exploratory`） |
 
 2 つのプラグインは、ツールもスキルも重なりません。両方を、どちらの順番でも入れられます。
 
@@ -65,7 +65,7 @@ Cursor、Grok Bot などは、[MCP リファレンス](docs/mcp.ja.md)を見て�
 
 次のものが必要です。
 
-- Exploratory Desktop v17 以降。サインインして、起動しておきます。起動すると、`exploratory-mcp` コマンドが PATH に入ります。プラグインは、このコマンドを起動します。macOS で、ディスクイメージから直接動かすと、このコマンドは入りません。Exploratory をアプリケーションフォルダに移してから起動してください。
+- Exploratory Desktop v17 以降。サインインして、起動しておきます。起動するたびに、`exploratory-mcp` コマンドがホームフォルダの `.exploratory-mcp` フォルダ（`~/.exploratory-mcp/exploratory-mcp`）に置かれます。プラグインは、このコマンドを起動します。PATH の設定は要りません。Exploratory をどこに入れて、どこから起動していても（ディスクイメージからでも）同じです。
 - Claude Code で使う場合は、PATH に `node`。プラグインのレビューのフックが使います。
 
 ### 手順 1. システム設定で MCP をオンにして、プラグインを入れる
@@ -74,7 +74,7 @@ Exploratory Desktop で、画面の左下にある自分の名前を選び、開
 
 1. 左のメニューで「MCP / CLI」を選びます。
 2. 「MCP」のスイッチをオンにします。初期状態ではオフです。オフの間は、下のプラグインの欄が薄く表示され、ボタンを押せません。
-3. 「Exploratory デスクトップ プラグインのインストール」の欄に、このコンピューターの AI ツール（Claude Code、ChatGPT（Codex）、Antigravity、Cursor）が並びます。使う AI ツールの行の「インストール」を選びます。インストールしたあとは、その AI ツールを起動し直してください。
+3. 「Exploratory デスクトップ プラグインのインストール」の欄に、このコンピューターの AI ツール（Claude Code、ChatGPT（Codex）、Antigravity、Cursor、GitHub Copilot）が並びます。使う AI ツールの行の「インストール」を選びます。インストールしたあとは、その AI ツールを起動し直してください。
 4. チャートやノートなどを AI に作成・変更させるときだけ、「作成、変更、削除を許可する」にチェックを入れます。チェックがないと、AI は読み取りだけができます。
 5. 画面の下にある「保存」を選びます。保存しないと、「MCP」のスイッチと「作成、変更、削除を許可する」の設定は反映されません。
 
@@ -230,7 +230,7 @@ Desktop プラグインの更新と削除は、入れた方法によって違い
 
 | 問題 | 対処 |
 |---|---|
-| `exploratory-mcp` が見つからない | Exploratory Desktop v17 以降を起動します。起動するとコマンドが入ります。macOS で Exploratory がディスクイメージか一時的な場所から動いていると、コマンドは入りません。Exploratory をアプリケーションフォルダに移して起動し直し、**システム設定 > MCP / CLI** のその AI ツールの行で「再インストール」を選びます。`/usr/local/bin` に入れられなかったときは、置いた場所がシステム設定に表示されます。そのあと AI クライアントを再起動します。 |
+| `exploratory-mcp` が見つからない | Exploratory Desktop v17 以降を起動します。起動するたびに、コマンドが `~/.exploratory-mcp/exploratory-mcp`（Windows ではユーザーフォルダの `.exploratory-mcp\exploratory-mcp.exe`）に置かれます。ディスクイメージから動かしていても同じで、PATH の設定は要りません。そのあと AI クライアントを再起動します。それでも見つからないときは、**システム設定 > MCP / CLI** のその AI ツールの行で「再インストール」を選びます。 |
 | Claude Code のフックで `node` が見つからない | Node.js を入れ、`node` を PATH に通します。 |
 | Desktop MCP のツールが、アプリが起動していないというエラーを返す | Exploratory Desktop を起動します。そのあと、同じ会話でもう一度ツールを使います。 |
 | Server MCP がサインインを求める | ブラウザでサインインする接続なら、もう一度サインインします。Claude Code は `/mcp`、Codex は `codex mcp login exploratory-server`、Cursor は `agent mcp login exploratory-server` です。Grok Bot は、接続を外してから追加し直します。API キーで接続している場合は、サインインでは直りません。アカウントが引き続き API キーを使えるかを確かめ、無効・期限切れ・取り消し済みのキーを「アカウント設定 > API キー」で作り直します（キーを作れるのは Author です）。 |

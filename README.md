@@ -20,7 +20,7 @@ Find your case in the table, then follow that guide.
 | Plugin | Plugin name | Where it comes from |
 |---|---|---|
 | [Exploratory Server](plugins/exploratory-server/README.md) | `exploratory-server` (0.1.8) | Your AI client's official plugin directory |
-| [Exploratory Desktop](plugins/exploratory-desktop/README.md) | `exploratory` (0.1.11) | This repository's marketplace (`exploratory-io/exploratory`) |
+| [Exploratory Desktop](plugins/exploratory-desktop/README.md) | `exploratory` (0.1.12) | This repository's marketplace (`exploratory-io/exploratory`) |
 
 The two plugins do not share tools or skills. You can install both, in any order.
 
@@ -65,7 +65,7 @@ Start a new session and sign in. In Claude Code, open `/mcp`, select `explorator
 
 You need these:
 
-- Exploratory Desktop v17 or later, signed in and running. When it starts, it puts the `exploratory-mcp` command on your PATH. The plugin starts this command. On macOS, if you run Desktop directly from the disk image, the command is not added. Move Exploratory to the Applications folder and start it from there.
+- Exploratory Desktop v17 or later, signed in and running. Each time it starts, it places the `exploratory-mcp` command in the `.exploratory-mcp` folder in your home folder (`~/.exploratory-mcp/exploratory-mcp`). The plugin starts this command. There is no PATH to set, and it does not matter where Exploratory is installed or run from, including the disk image.
 - For Claude Code: `node` on your PATH. The plugin's review hooks run with it.
 
 ### Step 1. Turn on MCP and install the plugin in System Settings
@@ -74,7 +74,7 @@ In Exploratory Desktop, choose your name at the bottom left of the screen, then 
 
 1. In the menu on the left, choose **MCP / CLI**.
 2. Turn on the **MCP** switch. It is off by default. While it is off, the plugin section below is dimmed and its buttons cannot be used.
-3. In the **Install the Exploratory Desktop plugin** section, Exploratory lists the AI tools on this computer (Claude Code, ChatGPT (Codex), Antigravity and Cursor). Choose **Install** on the row of the AI tool you use. After installing, restart that AI tool.
+3. In the **Install the Exploratory Desktop plugin** section, Exploratory lists the AI tools on this computer (Claude Code, ChatGPT (Codex), Antigravity, Cursor and GitHub Copilot). Choose **Install** on the row of the AI tool you use. After installing, restart that AI tool.
 4. Only when you want the AI to create or change charts, notes and other content, check **Allow create, edit and delete**. Without it, the AI can only read.
 5. Choose **Save** at the bottom of the screen. If you do not save, the MCP switch and **Allow create, edit and delete** do not take effect.
 
@@ -230,7 +230,7 @@ Uninstalling does not revoke Server MCP access. To revoke it, also remove the cl
 
 | Problem | What to do |
 |---|---|
-| `exploratory-mcp` is not found | Start Exploratory Desktop v17 or later; it adds the command when it starts. On macOS, if Exploratory runs from the disk image or a temporary location, the command is not added: move Exploratory to the Applications folder, start it again, and choose **Reinstall** on the AI tool's row in **System Settings > MCP / CLI**. If the command could not be added to `/usr/local/bin`, System Settings shows where it was placed instead. Then restart your AI client. |
+| `exploratory-mcp` is not found | Start Exploratory Desktop v17 or later. Each time it starts, it places the command at `~/.exploratory-mcp/exploratory-mcp` (on Windows, `.exploratory-mcp\exploratory-mcp.exe` in your user folder), even when Exploratory runs from the disk image. There is no PATH to set. Then restart your AI client. If it is still not found, choose **Reinstall** on the AI tool's row in **System Settings > MCP / CLI**. |
 | A Claude Code hook cannot find `node` | Install Node.js and add `node` to your PATH. |
 | The Desktop MCP tools return a not-running error | Start Exploratory Desktop. Then use the tools again in the same conversation. |
 | The Server MCP asks you to sign in | With the browser sign-in, sign in again: `/mcp` in Claude Code, `codex mcp login exploratory-server` in Codex, `agent mcp login exploratory-server` in Cursor. In Grok Bot, remove the connection and add it again. With an API key, signing in does not help: check that your account can still use API keys and replace an invalid, expired or revoked key under Account Settings > API Keys (only Authors can create keys). |
