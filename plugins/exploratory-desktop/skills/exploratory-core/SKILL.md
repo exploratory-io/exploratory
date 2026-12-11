@@ -15,7 +15,7 @@ exploratory-desktop が使えない・エラーのときは、~/.exploratory・t
 
 Exploratory Desktop はプロジェクトを自動で保存する。「保存していません」と書かず、利用者にプロジェクトの保存を頼まない（ノートの手編集が未保存で書き込めないときは別で、画面で保存か破棄をしてもらう）。
 
-時間のかかる道具（公開・書き出し・create_analytics・create_data_source など）は、エラーならエラーとして扱う。エラーでない返答に status があれば、completed は operations[0].result、failed は operations[0].error を読み、running は返答の next_step のとおり get_execution（wait_ms）で待ち、同じ作成を繰り返さない（これらは cancel_execution では止まらない。rerun_artifact は止められる）。get_execution の返答は operations[0].status を見て、同じように読む。status が無ければ（Desktop v17.0）返答そのものが結果。ほかのスキルの「返った dataFrameId」「返った analyticsId」などは、この結果の中の値を指す。完了した返答にも operation_id が付くので、operation_id だけで実行中と判断しない。
+時間のかかる道具（公開・書き出し・create_analytics・create_data_source・加工ステップの作成と削除・execute_r_script など、説明の末尾に「Read status:」がある道具）は、エラーならエラーとして扱う。エラーでない返答に status があれば、completed は operations[0].result、failed は operations[0].error を読み、running は返答の next_step のとおり get_execution（wait_ms）で待ち、同じ作成を繰り返さない。cancelled は取り消された呼び出しで、エラーコードは CANCELLED（EXECUTION_FAILED ではない）。利用者に頼まれない限り呼び直さず、取り消したと伝える。cancel_execution で止められるのは、create_wrangling_step・delete_wrangling_step・edit_wrangling_steps・copy_wrangling_steps・preview_wrangling_steps・apply_wrangling_preview・execute_r_script・set_step_cache・set_step_disabled・manage_data_frame の reimport と save_step_as（with_steps が false のとき）・publish_project・rerun_artifact（ダッシュボードはエディタが実行を始めるまで）・import_project（作成の開始前まで）・add_r_package（インストール前まで）で、取り消しできない道具と、止められる時点を過ぎた呼び出しは止まらず最後まで走る（too_late）。get_execution の返答は operations[0].status を見て、同じように読む。operations[].status が expired のときは、完了した結果がもう保持されていない（10 分、プロジェクトごとに 1 件）ので、同じ読み取りをもう一度呼ぶ。EXECUTION_TIMEOUT は、operation_id が付いていればやり直さず get_execution で待ち、付いていなければ get_project_status（wait_ms）で busy が false になるのを待ってからやり直す。status が無い道具の返答は、返答そのものが結果。ほかのスキルの「返った dataFrameId」「返った analyticsId」などは、この結果の中の値を指す。完了した返答にも operation_id が付くので、operation_id だけで実行中と判断しない。
 
 データを変えた後は、2 つ目の成果物を作らず、同じ成果物を rerun_artifact で更新する。
 
@@ -29,7 +29,9 @@ search_artifacts で見つかる既存の成果物は、使えるものを使い
 
 前の会話で使ったプロジェクトに続けて作業するときは、先に get_environment で今も開いているかを確かめる（質問を返す前にも）。
 
-まず get_environment を呼ぶ。書き込みの前に、利用者がこの会話でプロジェクトを名指ししていなければ、開いているプロジェクトが 1 つでも ask_project を呼び、返った question_text をそのまま書いて答えを待つ。利用者が明示したプロジェクトを優先し、一覧の順や直前の道具呼出しで対象を選ばない。
+まず get_environment を呼ぶ。書き込みの前に、利用者がこの会話でプロジェクトを名指ししていなければ、開いているプロジェクトが 1 つでも ask_project を呼び、返った open（開いているプロジェクト）・existing（既存のプロジェクト）・existing_total から、利用者の言語で質問を自分で書いて答えを待つ。開いているプロジェクト、新規作成、既存のプロジェクトの 3 つに分け、選択肢はグループごとに戻さず 1 からの連番にし、一覧にない名前も使えると添える。一覧は省略して縮めず、利用者が挙げた名前があいまい（複数のプロジェクトに当てはまりそう）なときは hint にその名前を付けて ask_project を呼ぶ。選択画面にせず文章で聞く。利用者が明示したプロジェクトを優先し、一覧の順や直前の道具呼出しで対象を選ばない。
+
+書き込みの前と open_project の後は、get_project_status を wait_ms 付きで呼び、busy が false になるのを待つ（R は使わず、すぐ答える）。
 
 利用者が名指ししたプロジェクトが開いていないときは、開いていないと伝える。別のプロジェクトのデータで代わりに答えない。
 

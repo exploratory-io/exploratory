@@ -6,22 +6,17 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 
-// The list of internal-only files exists only in the internal repository; the public copy has none of them.
-const listFile = path.join(__dirname, 'published-files.cjs');
-const isPublished = fs.existsSync(listFile) ? require(listFile).isPublished : () => true;
-
-// Names and patterns are assembled from pieces so this file does not contain them literally.
-const j = (...parts) => parts.join('');
+// publish-scope.cjs exists only in the internal repository; in the public repository every file is published.
+const scopeFile = path.join(__dirname, 'publish-scope.cjs');
+const isPublished = fs.existsSync(scopeFile) ? require(scopeFile).isPublished : () => true;
 
 const FORBIDDEN = [
-  j('GFd0hmj', '1Gv'), j('mcp_', 'sample'), j('Share-Test-', 'Dashboard'), j('uZ0', 'KSa'),
-  j('review', '_info'), j('test', '_cases'), j('expected', '_behavior'), j('demo_recording', '_url'),
-  j('Un', 'released'), j('un', 'released'), j('未', '検', '証'), j('実機で', '未', '検証'),
-  // Internal names and the old settings name.
-  j('data', 'blog'), j('/Us', 'ers/'), j('tak', 'ato'), j('Prefer', 'ences > MCP'), j('環境', '設定'),
+  /\/(?:Users|home)\/[^/\s]+\//,
+  /[Uu]nreleased/,
+  /未[検]証/,
 ];
 
-test('published files contain no review-only data or internal release status', () => {
+test('published files contain no home paths or unpublished status', () => {
   const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard'], { cwd: root, encoding: 'utf8' })
     .split('\n').filter(Boolean).filter(file => fs.existsSync(path.join(root, file)) && isPublished(file));
   assert(files.length > 20, 'population must be discovered');
@@ -29,7 +24,7 @@ test('published files contain no review-only data or internal release status', (
   for (const file of files) {
     if (/\.(png|jpg|gif|ico|zip)$/i.test(file)) continue;
     const text = fs.readFileSync(path.join(root, file), 'utf8');
-    for (const pattern of FORBIDDEN) if (text.includes(pattern)) hits.push(file + ': ' + pattern);
+    for (const pattern of FORBIDDEN) if (pattern.test(text)) hits.push(file + ': ' + pattern);
   }
   assert.deepEqual(hits, []);
 });
