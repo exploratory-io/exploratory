@@ -2,7 +2,7 @@
 
 Exploratory Server connects your AI client to Exploratory (https://exploratory.io). Your AI client can search and read the content that your account can view on exploratory.io. It can also query data on the server, and it can create, update and delete Pages (HTML pages) in your account. This content includes notes, dashboards, slides, charts, analytics and data.
 
-The plugin name is `exploratory-server` (version 0.1.8). It uses one MCP connection: `https://exploratory.io/mcp`.
+The plugin name is `exploratory-server` (version 0.1.9). It uses one MCP connection: `https://exploratory.io/mcp`.
 
 ## What you need
 
@@ -35,6 +35,9 @@ To remove the access, open Account Settings on exploratory.io. Then remove the c
 
 The plugin mostly reads. It can do these tasks:
 
+- Import an Excel or CSV file or a Google sheet into your Data Catalog as a new data item.
+- Show your plan and how much of each limit is used.
+
 - Search the content that your account can view.
 - Read notes, dashboards and slides.
 - Get the numbers behind a chart, and see the chart as an image.
@@ -49,7 +52,7 @@ The plugin always works as the signed-in user. It cannot show content that this 
 
 ## What it cannot do
 
-- It cannot create, edit, publish or delete notes, dashboards, charts, analytics or data. The only content it writes is a Page.
+- It cannot create, edit, publish or delete notes, dashboards, charts or analytics, and it never changes or deletes existing data. The only things it writes are Pages and the new data items you ask it to import.
 - It cannot make a Page public. A new Page is always private, and you share it yourself in the browser.
 - It cannot read or change projects on your computer. Use the Exploratory Desktop plugin for that work.
 

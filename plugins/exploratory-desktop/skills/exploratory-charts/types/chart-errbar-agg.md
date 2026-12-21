@@ -157,7 +157,7 @@
     "割合＝分子（該当件数）・分母/総数の2列"
   ],
   "in_exploratory": [
-    "errbar-agg の計算のタイプは errbarCalcType（settings[\"errbar-agg\"]）。choices は索引上は空配列だが note に「mean=平均値モード、ratio=比率モード」と明記され described: true"
+    "errbar-agg の計算のタイプは errbarCalcType（settings[\"errbar-agg\"]）。mean=平均値モード、ratio=比率モード（choices は空配列でも説明が付いている）"
   ]
 }
 

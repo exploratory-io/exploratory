@@ -12,7 +12,7 @@ how many columns apply nor which of them the user wants to look at.
   the user cannot choose the column they wanted to see.
 - **When several columns of the same kind are candidates, offer a bundled choice such as 「〜をまとめて 1 枚で見る」.**
   If chosen, build 1 with the way of building in the section below
-  「Putting multiple questions into 1 chart」 (do not build many individually). For numeric rating items, describe this bundle as 「各評価項目の平均点を1枚の表で比べます」. Choosing it requests one mean pivot, not response-stage counts and ratios. Keep this choice when the user later selects attributes. For this numeric bundle, skip the hierarchy / flat question: use all chosen attributes in rowh (hierarchy by default; use flat only if requested), all rating items in colh with 「(複数の変数)」, and meas: { "column": "(変数の値)", "func": "ave" }. Do not create a preliminary table before the attributes are chosen. If the user instead asks for response distributions or separate tables, follow that request.
+  「Putting multiple questions into 1 chart」 (do not build many individually)
   When a chosen skill specifies a chart for each section of the report, do not bundle them; build the charts as the skill specifies.
 - If what is undecided is the axis (what to look at it by), give axis candidates; if it is the target (what to look at), give target
   candidates. **When both are undecided, ask about the target first** (1 thing per question)

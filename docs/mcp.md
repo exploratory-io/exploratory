@@ -10,9 +10,13 @@ Published content is a note, dashboard, slide, chart, analytics or data that som
 
 The clients are Claude Code, Codex, Grok Bot, Cursor, Antigravity and any other MCP client. Grok Bot adds MCP servers as custom connectors.
 
-The Server MCP tools that find, read and query content are read-only. `dataframe_export` creates a download link that is valid for 15 minutes by default. The Page tools (see [Pages](#pages)) can publish Pages in your account and change or delete Pages you or your team own. They do not change any other content.
+The Server MCP tools that find, read and query content are read-only. `dataframe_export` creates a download link that is valid for 15 minutes by default. The Page tools (see [Pages](#pages)) can publish Pages in your account and change or delete Pages you or your team own. The import tools (see [Import and account](#import-and-account)) create a new data item in your Data Catalog and never change an existing one. They do not change any other content.
 
 To build charts and analyses in Exploratory Desktop, use the separate Desktop MCP. See the [README](../README.md).
+
+### Desktop v17.3
+
+Desktop MCP can inspect project history for a recovery candidate, publish a CSV or Excel file to the local Data Catalog, and edit specific parts of a note or dashboard. Approve publishing or recovery in Desktop. See the [Desktop tool reference](https://docs.exploratory.io/en/mcp/desktop/tools).
 
 ## Connect Claude Code
 
@@ -196,7 +200,19 @@ An Exploratory Page is one self-contained HTML file that queries the data you na
 | `page_update` | `page_id` | Change a Page you or your team own. Pass only what changes (`html`, `datasets`, `title`, `description`). The URL stays the same. Updating the HTML makes a new version, and earlier versions are kept up to the account's history limit; changing only the title, description or datasets keeps the current version. Add a short `version_comment` when you change the HTML |
 | `page_list` | none | List Pages. `scope`: `mine` or `shared`. `dataset_id` limits the list to Pages that use one dataset |
 | `page_get` | `page_id` | Read one Page with its HTML. The owner can read an older version with `version` |
+| `page_check` | `page_id` | Check your own Page without opening it: JavaScript syntax errors, the queries in it and the state of each dataset |
 | `page_delete` | `page_id` | Delete a Page you or your team own, with all its versions. It cannot be undone, so confirm first |
+
+### Import and account
+
+| Tool | Required arguments | Purpose |
+|---|---|---|
+| `dataframe_import_upload` | `file_name` | Step 1 of an import of an Excel or CSV file: a one-time upload URL for one file |
+| `dataframe_import` | `source` | Create a new data item from the uploaded file or a Google sheet. Call it with `dry_run: true` first to see the columns and first rows. The item is private unless you ask otherwise |
+| `dataframe_import_status` | `import_id` | The state of an import, and the new item when it is done |
+| `dataframe_import_google_list` | none | The Google spreadsheets and worksheets you can import, or the link to connect Google |
+| `get_account_plan` | none | Your plan: what it includes and where to change it |
+| `get_account_usage` | none | How much of each limit is used, including AI credits |
 
 ## Steps the agent follows to answer a question about data
 
@@ -285,7 +301,7 @@ If one user sends more than 120 requests in a minute, the server returns HTTP 42
 
 ## What the Server MCP does not do
 
-- Create, edit, publish or delete content other than Exploratory Pages you or your team own.
+- Create, edit, publish or delete content other than Exploratory Pages you or your team own and the new data items the import tools create.
 - Recompute a chart or analytics for parameter values other than the published ones.
 - Read content that is not published to Exploratory Server, such as projects that exist only in Exploratory Desktop. Use the Desktop MCP for those.
 

@@ -50,6 +50,7 @@
 - `get_guide(topic="data_source", tool="replace_data_source")`
 - `get_guide(topic="data_source", tool="list_pdf_tables")`
 - `get_guide(topic="data_source", tool="extract_pdf_tables")`
+- `get_guide(topic="data_source", tool="publish_file_to_catalog")`
 - `get_guide(topic="note", tool="create_note")`
 - `get_guide(topic="note", tool="update_note")`
 - `get_guide(topic="note", tool="list_notes")`

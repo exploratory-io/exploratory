@@ -155,7 +155,7 @@
     "割合（表計算の割合）を使いながら、繰り返し（facet / Repeat By）や色を置く構成"
   ],
   "usable": true,
-  "summary": "分割（繰り返し・色）ごとに割合の分母を取り直すかは yWindowFuncDirection で決まる。詳細は chart-bar.yaml の同名 usage_pattern と同じ（bar・line 共通の設定）",
+  "summary": "分割（繰り返し・色）ごとに割合の分母を取り直すかは yWindowFuncDirection で決まる（bar・line 共通の設定）",
   "in_exploratory": [
     "yWindowFuncGroup: total、yWindowFunc: ptotal、yWindowFuncDirection: color/x/all（既定 color=画面の「X Axis」）"
   ]
@@ -222,9 +222,9 @@
     "1 つの図にバーとラインを混在させたい依頼（コンボチャート）"
   ],
   "usable": "depends",
-  "summary": "chart-bar.yaml の同名 usage_pattern と同じ制約（Y 軸の複数列でのみ混在可、色による複数系列では不可）",
+  "summary": "混在できるのは Y 軸の複数列のときだけで、色による複数系列では不可",
   "in_exploratory": [
-    "系列ごとのマーカー種別を切り替える設定名は今回の索引からは特定できていない"
+    "系列ごとのマーカー種別を切り替える設定は list_chart_settings に見当たらない"
   ]
 }
 

@@ -7,6 +7,6 @@
   Count the missing values (NA) in every column you created or converted, and compare with the count before. A new NA means the conversion did not read the value:
   a function that returns a number without an error has not proved the number is the right one. Fix the step
   If a part is missing or different, fix the step (for date-times, read the guidance on writing R for dates and times)
-- **Do not throw away a formula that ran without error only because you doubt it.** If you doubt one, build the alternative in execute_r_script on the source data
-  and compare the two results on all rows (count the rows where they differ) before you change the step.
+- **Do not throw away a formula that ran without error only because you doubt it.** If you doubt one, add the alternative with create_wrangling_step instead of execute_r_script
+  and check the returned rows before you change the step.
   A rewritten formula is as unchecked as the first one: after any rewrite, compare it with the formula it replaces and read the rows where they differ

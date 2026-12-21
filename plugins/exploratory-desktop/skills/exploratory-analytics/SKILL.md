@@ -36,6 +36,10 @@ Analytics の出力は get_chart で読まない。同じ analyticsId に返っ�
 
 元の AI Summary 画面用の HTML や topic/cluster キーを、チャットやノートの書式として適用しない。
 
+## Desktop v17.3
+
+Auto Fit（exp_auto_fit）や回帰モデルの変数選択（exp_variable_selection）を使うときは、get_analytics_template で必要な列と設定を確認する。
+
 ## 必ず読む節
 
 MCP の対象指定と結果形式: [get_chart・get_analytics が返すデータの形](../exploratory-core/common/core-chart-reading.md)、[get_data_frame の読み方（加工の意図と標本データを両方読む）](../exploratory-core/common/core-source-reading.md)

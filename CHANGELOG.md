@@ -1,5 +1,14 @@
 # Changelog
 
+## Desktop 0.1.13 - 2026-12-21
+
+- Documents project history diagnosis, publishing files to the local Data Catalog, and targeted edits to notes and dashboards in Desktop v17.3.
+- Explains Desktop approval for publishing, deletion and recovery, and how Desktop handles missing R packages.
+
+## Server 0.1.9 - 2026-12-15
+
+- The skill, the README and docs/mcp now cover importing an Excel or CSV file or a Google sheet, the plan and usage tools, and `page_check`.
+
 ## Desktop 0.1.12 - 2026-12-11
 
 - The README and the Codex plugin description now say that Exploratory Desktop v17.2 places `exploratory-mcp` at `~/.exploratory-mcp/exploratory-mcp` each time it starts. There is no PATH to set, and running Exploratory from the disk image no longer matters.

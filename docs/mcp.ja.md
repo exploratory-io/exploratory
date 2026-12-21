@@ -10,7 +10,11 @@ MCP クライアントを Exploratory につなぐと、exploratory.io で閲覧
 
 クライアントは、Claude Code・Codex・Grok Bot・Cursor・Antigravity などです。Grok Bot は、MCP サーバーをカスタムコネクタとして追加します。
 
-この MCP サーバー（Server MCP）のうち、コンテンツを探す・読む・問い合わせるツールは読み取り専用です。`dataframe_export` は、ダウンロードリンクを作ります（既定で 15 分間有効）。ページのツール（[ページ](#ページ)を見てください）は、自分のアカウントにページを公開し、自分またはチームのページを変更・削除できます。それ以外のコンテンツは変更しません。Exploratory Desktop でチャートや分析を作るときは、別の Desktop MCP を使います。[README](../README.ja.md)を見てください。
+この MCP サーバー（Server MCP）のうち、コンテンツを探す・読む・問い合わせるツールは読み取り専用です。`dataframe_export` は、ダウンロードリンクを作ります（既定で 15 分間有効）。ページのツール（[ページ](#ページ)を見てください）は、自分のアカウントにページを公開し、自分またはチームのページを変更・削除できます。インポートのツール（[インポートとアカウント](#インポートとアカウント)を見てください）は、Data Catalog に新しいデータを作り、既存のデータは変更しません。それ以外のコンテンツは変更しません。Exploratory Desktop でチャートや分析を作るときは、別の Desktop MCP を使います。[README](../README.ja.md)を見てください。
+
+### Desktop v17.3 でできること
+
+手元のプロジェクトの履歴を調べて復元候補を確認できます。CSV や Excel ファイルをローカルのデータカタログに置いたり、既存のノートやダッシュボードで直したい箇所だけを差し替えたりすることもできます。パブリッシュや復元を実行するときは Desktop の画面で確認してください。詳しくは [Desktop のツール一覧](https://docs.exploratory.io/ja/mcp/desktop/tools)を参照してください。
 
 ## Claude Code につなぐ
 
@@ -194,7 +198,19 @@ Exploratory のページは、指定したデータを exploratory SDK でその
 | `page_update` | `page_id` | 自分またはチームのページを変更します。変えるものだけを渡します（`html`、`datasets`、`title`、`description`）。URL は変わりません。HTML を変えると新しいバージョンができ、古いバージョンはアカウントの履歴の上限まで残ります。題名・説明・データだけを変えたときは、バージョンは変わりません。HTML を変えるときは `version_comment` に変更点を短く書きます |
 | `page_list` | なし | ページを一覧します。`scope` は `mine` か `shared`。`dataset_id` で、1 つのデータを使うページに絞れます |
 | `page_get` | `page_id` | ページ 1 件を HTML つきで読みます。所有者は `version` で古いバージョンも読めます |
+| `page_check` | `page_id` | 自分のページを開かずに点検します。JavaScript の構文の誤り、中の問い合わせ、データごとの状態を返します |
 | `page_delete` | `page_id` | 自分またはチームのページを、すべてのバージョンごと削除します。元に戻せないので、先に確認します |
+
+### インポートとアカウント
+
+| ツール | 必須の引数 | 内容 |
+|---|---|---|
+| `dataframe_import_upload` | `file_name` | Excel か CSV ファイルのインポートの 1 段目です。ファイル 1 つ分の、1 回だけ使えるアップロード先を返します |
+| `dataframe_import` | `source` | アップロードしたファイルか Google スプレッドシートから、新しいデータを作ります。先に `dry_run: true` で呼んで、列と最初の行を確かめます。指定しなければ非公開です |
+| `dataframe_import_status` | `import_id` | インポートの状態と、終わったときは新しいデータを返します |
+| `dataframe_import_google_list` | なし | インポートできる Google スプレッドシートとワークシートの一覧、または Google とつなぐためのリンクを返します |
+| `get_account_plan` | なし | 自分のプランの内容と、変更する場所を返します |
+| `get_account_usage` | なし | 上限ごとの使用量（AI クレジットを含む）を返します |
 
 ## エージェントがデータの質問に答える手順
 
@@ -283,7 +299,7 @@ API キー（`Authorization: Bearer exp_pat_...`）でつないでいるとき�
 
 ## Server MCP でできないこと
 
-- 自分またはチームの Exploratory のページ以外のコンテンツの作成・編集・公開・削除
+- 自分またはチームの Exploratory のページと、インポートのツールが作る新しいデータ以外のコンテンツの作成・編集・公開・削除
 - 公開時と違うパラメータの値でのチャートやアナリティクスの再計算
 - Exploratory Server に公開されていないもの（Exploratory Desktop の中だけにあるプロジェクトなど）の読み取り。これらには Desktop MCP を使います。
 
