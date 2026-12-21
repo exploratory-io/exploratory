@@ -149,7 +149,7 @@
     "地図の色分けで値の大きさを区分するとき"
   ],
   "usable": true,
-  "summary": "chart-easymap.yaml の同名 usage_pattern と同じ（colorBucketType で等幅/等頻度を選ぶ）。ノートがどちらの marker を指しているか断定できないため、両方に同じ内容を置いている",
+  "summary": "colorBucketType で等幅/等頻度を選ぶ（easymap と同じ）",
   "options": [
     "等幅（値の大きさで均等分割）",
     "等頻度（行の数が均等になるよう分割）"

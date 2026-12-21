@@ -153,7 +153,7 @@
     "集計テーブルの区分の中での構成比を出したい依頼"
   ],
   "usable": true,
-  "summary": "区分の中の構成比は meas の WindowFunc で出す。chart-pivot.yaml の同名 usage_pattern と同じ仕組み（summarytable も同じ meas{N}WindowFunc 系を持つ）",
+  "summary": "区分の中の構成比は meas の WindowFunc で出す（pivot と同じく summarytable も meas{N}WindowFunc 系を持つ）",
   "in_exploratory": [
     "区分の中の構成比: meas{N}WindowFuncGroup: total、meas{N}WindowFunc: ptotal、向きは meas{N}WindowFuncDirection"
   ]
@@ -167,7 +167,7 @@
     "集計テーブルで、平均値など生データを集計した値をさらに合計・平均するとき"
   ],
   "usable": true,
-  "summary": "chart-pivot.yaml の同名 usage_pattern と同じ設定（pivotTotalCalcTiming）。ノートの説明文言が pivot と summarytable で同一",
+  "summary": "pivot と同じ設定（pivotTotalCalcTiming）",
   "in_exploratory": [
     "設定名 pivotTotalCalcTiming（settings.table に実在、value: text、described: false）"
   ]

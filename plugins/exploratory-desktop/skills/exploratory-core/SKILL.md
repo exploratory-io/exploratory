@@ -15,7 +15,7 @@ exploratory-desktop が使えない・エラーのときは、~/.exploratory・t
 
 Exploratory Desktop はプロジェクトを自動で保存する。「保存していません」と書かず、利用者にプロジェクトの保存を頼まない（ノートの手編集が未保存で書き込めないときは別で、画面で保存か破棄をしてもらう）。
 
-時間のかかる道具（公開・書き出し・create_analytics・create_data_source・加工ステップの作成と削除・execute_r_script など、説明の末尾に「Read status:」がある道具）は、エラーならエラーとして扱う。エラーでない返答に status があれば、completed は operations[0].result、failed は operations[0].error を読み、running は返答の next_step のとおり get_execution（wait_ms）で待ち、同じ作成を繰り返さない。cancelled は取り消された呼び出しで、エラーコードは CANCELLED（EXECUTION_FAILED ではない）。利用者に頼まれない限り呼び直さず、取り消したと伝える。cancel_execution で止められるのは、create_wrangling_step・delete_wrangling_step・edit_wrangling_steps・copy_wrangling_steps・preview_wrangling_steps・apply_wrangling_preview・execute_r_script・set_step_cache・set_step_disabled・manage_data_frame の reimport と save_step_as（with_steps が false のとき）・publish_project・rerun_artifact（ダッシュボードはエディタが実行を始めるまで）・import_project（作成の開始前まで）・add_r_package（インストール前まで）で、取り消しできない道具と、止められる時点を過ぎた呼び出しは止まらず最後まで走る（too_late）。get_execution の返答は operations[0].status を見て、同じように読む。operations[].status が expired のときは、完了した結果がもう保持されていない（10 分、プロジェクトごとに 1 件）ので、同じ読み取りをもう一度呼ぶ。EXECUTION_TIMEOUT は、operation_id が付いていればやり直さず get_execution で待ち、付いていなければ get_project_status（wait_ms）で busy が false になるのを待ってからやり直す。status が無い道具の返答は、返答そのものが結果。ほかのスキルの「返った dataFrameId」「返った analyticsId」などは、この結果の中の値を指す。完了した返答にも operation_id が付くので、operation_id だけで実行中と判断しない。
+時間のかかる道具（公開・書き出し・create_analytics・create_data_source・加工ステップの作成と削除・execute_r_script など、説明の末尾に「Read status:」がある道具）は、エラーならエラーとして扱う。エラーでない返答に status があれば、completed は operations[0].result、failed は operations[0].error を読み、running は返答の next_step のとおり get_execution（wait_ms）で待ち、同じ作成を繰り返さない。cancelled は取り消された呼び出しで、エラーコードは CANCELLED（EXECUTION_FAILED ではない）。利用者に頼まれない限り呼び直さず、取り消したと伝える。cancel_execution で止められるのは、create_wrangling_step・delete_wrangling_step・edit_wrangling_steps・copy_wrangling_steps・preview_wrangling_steps・apply_wrangling_preview・execute_r_script・set_step_cache・set_step_disabled・manage_data_frame の 再インポートとステップの別名保存（加工ステップを含めない場合）・publish_project・rerun_artifact（ダッシュボードはエディタが実行を始めるまで）・import_project（作成の開始前まで）・add_r_package（インストール前まで）で、取り消しできない道具と、止められる時点を過ぎた呼び出しは止まらず最後まで走る（too_late）。get_execution の返答は operations[0].status を見て、同じように読む。operations[].status が expired のときは、完了した結果がもう保持されていない（10 分、プロジェクトごとに 1 件）ので、同じ読み取りをもう一度呼ぶ。EXECUTION_TIMEOUT は、operation_id が付いていればやり直さず get_execution で待ち、付いていなければ get_project_status（wait_ms）で busy が false になるのを待ってからやり直す。status が無い道具の返答は、返答そのものが結果。ほかのスキルの「返った dataFrameId」「返った analyticsId」などは、この結果の中の値を指す。完了した返答にも operation_id が付くので、operation_id だけで実行中と判断しない。
 
 データを変えた後は、2 つ目の成果物を作らず、同じ成果物を rerun_artifact で更新する。
 
@@ -46,6 +46,10 @@ get_chart / get_analytics の data はヘッダー付きCSV。dataNote を先に
 Rを書く前に common/core-source-reading.md と common/core-data-reading.md、図の既存結果を読む前に common/core-chart-reading.md を読む。匿名化は common/common-anonymize-column-values.md、祝日と和暦は common/common-japanese-holiday-and-era-functions.md、日付の丸めと抽出は common/common-date-round-vs-extract.md、数値の区間分類は common/common-numeric-classification-boundaries.md を、その操作の前に読む。
 
 利用者のスキルや指示と製品の制約・ガイドが食い違うときは、黙ってどちらかに従わず、食い違いの内容と実際にどう対応したかを返事で利用者に伝える。
+
+## Desktop v17.3
+
+プロジェクトの内容が失われたときは、diagnose_project_history で履歴を調べ、復元候補を確認する。削除、パブリッシュとその取り消し、履歴からの復元では、その都度 Desktop の画面で利用者が承認する。R パッケージの追加が必要な処理では、Desktop がパッケージの追加と処理の実行をまとめて一度確認する。
 
 ## 必ず読む節
 

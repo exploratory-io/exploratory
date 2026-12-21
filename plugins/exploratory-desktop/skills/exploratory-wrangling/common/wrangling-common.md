@@ -53,6 +53,13 @@ Viewpoints 1 to 4 make the data correct, 5 makes it valuable, and 6 keeps it tru
 
 **2. Break the processing down**
 
+- **Fill missing calendar periods in a table with editable steps.** Check that there is a valid date range and skip completion for a series that already has one row per period without gaps.
+  1. Aggregate to one row per period (and series, if requested). Use the first day of each period as its date. Keep this date as evidence of which rows existed before completion.
+  2. Use `mutate` to create a helper factor. Its values are ISO dates from the period column. Its levels are the consecutive period starts from the earliest to the latest valid period, including both ends. Use a monthly sequence for months and a yearly sequence for years.
+  3. Use `complete` with `params.columns` containing the helper factor's name. It adds rows for unused factor levels and leaves their measure values missing. A plain date column supplies only dates already present.
+  4. When the method defines zero for absent periods, use `case_when` in overwrite mode on the specified numeric measures. Set 0 where the original period date is missing and the helper has a period level. Keep the current value elsewhere. Convert the helper to Date with `mutate_multiple` using its ISO labels. Drop the original date and rename the completed date to the original column name. Sort by the completed date before any lag or rolling calculation.
+  5. If each series needs its own observed range, build the factor over the full range, then `group_by` the series keys before `complete`. After converting the helper to Date, use a logical `mutate` and `filter` to keep dates between the first and last original dates within each series. Drop the helper flag and clear the grouping when the following operation needs the whole table.
+
 - Split the request into one Exploratory step each. 「集計して並べ替えて上位 3 件」 is 3 steps
 - Make each operation its own editable step, so that the user can still edit just a middle part; do not fold several operations into one step.
   When you already know the ordered steps, send them together in one create_wrangling_step call with `steps` (see step 3).
@@ -114,7 +121,7 @@ This cannot be omitted. **Being able to create the steps and getting the result 
 
 - Call select_data_frame again and confirm **the final list of columns**
 - Look at whether all the columns the request wanted are there, and whether there are extra columns or mix-ups
-- When you want to check whether row counts or values match the request's conditions, use execute_r_script
+- When you want to check whether row counts or values match the request's conditions, read the step result or profile_data_frame, and use execute_r_script only when those results do not contain the number
 - **Before you finish, list every operation the request names, in its order, and check that each one was built.** A request that joins operations
   with 「続けて」「そのあと」「その上で」 is one request: build all of them in this turn. Do not stop after the first one and write the rest
   in the reply as something to do next

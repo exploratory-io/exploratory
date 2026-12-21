@@ -77,7 +77,9 @@ Correct example: 「どの評価項目が推奨者になりやすさをどれだ
    For CART, "do not split a node with fewer than N rows" means minsplit=N, the minimum size before a split, not minbucket, the minimum size of a terminal leaf.
    Set minbucket only when the request specifies a minimum leaf size; do not derive minbucket=N or minsplit=2N from a restriction on splitting a node.
 3. Call **create_analytics**. Pass columns to slots **by name only**.
-   Give `title` a short name for what was done, in the app display language (`ui_lang` from get_environment; e.g. 「推奨度の要因分析」 in Japanese). Do not prefix it with AI or use an internal method id. When several methods serve the same purpose, distinguish them with their displayed method names; mention test mode only if it helps distinguish the results.
+   Give `title` a short name for what was done, in the app display language (
+`ui_lang` from get_environment;
+e.g. 「推奨度の要因分析」 in Japanese). Do not prefix it with AI or use an internal method id. When several methods serve the same purpose, distinguish them with their displayed method names; mention test mode only if it helps distinguish the results.
    Exploratory converts column names to R notation. **When the column's type differs from the slot's columnTypes,
    first make the type match before creating.**
 
@@ -105,8 +107,8 @@ Rows with missing values (NA) match none of the conditions, so they fall to defa
 (for example, when a 0-10 recommendation score is split into 批判者 / 中立者 / 推奨者, the NA rows end up in 「推奨者」).
 **Make the first case `{"conditions":[{"operator":"isNA"}],"valueType":"na"}`**, then the ranges. Do not write the categories with if_else / case_when in a mutate expression; the tool refuses it.
 
-**After making the categories, confirm with execute_r_script the count per category and the count of missing values before moving on**
-(example: `as.data.frame(table(df$推奨者区分, useNA = "ifany"))`). Confirm that the sum of the category counts + the missing count
+**After making the categories, read the count per category and the count of missing values from the step result or profile_data_frame before moving on; do not recheck them with execute_r_script.**
+Confirm that the sum of the category counts + the missing count
 matches the original row count. If not, review the expression.
 
 

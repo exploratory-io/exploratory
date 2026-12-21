@@ -35,7 +35,9 @@ Procedure:
    - **For cross tabulation and between-group comparison, put the attribute being compared in rows (`rowh`)** and what you look at (such as a 5-level rating) in columns (`colh`).
      Attributes in columns only when the user explicitly asked, and then **it is pivot** (a summarytable colh cannot hold attribute columns). If update_chart fails by requiring meas and rowh, rebuild as pivot
 4. Call create_chart. Pass the chart type as marker and the assignment to slots as axes
-   Give `title` a short name for what the chart shows, in the app display language (`ui_lang` from get_environment; e.g. 「地域別の売上推移」 in Japanese, "Sales trend by region" in English). Do not prefix it with AI or use an internal marker id.
+   Give `title` a short name for what the chart shows, in the app display language (
+`ui_lang` from get_environment;
+e.g. 「地域別の売上推移」 in Japanese, "Sales trend by region" in English). Do not prefix it with AI or use an internal marker id.
 5. **Look at the returned rows and slots before telling the user.**
    If rows is 0, either there is no data or the choice of slots is wrong
 Things to remember:

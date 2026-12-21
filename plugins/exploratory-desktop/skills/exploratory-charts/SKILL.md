@@ -29,6 +29,10 @@ AI Summary 書式オフの項目は現在の書式設定がオフのときに選
 
 1 枚のチャートの依頼（直す依頼を含む）は、作る・直した後に get_chart_image で 1 回見てから説明する。レポートなど複数のチャートをまとめて作る依頼は、作る途中は各チャートの画像は見ず、get_chart で凡例・項目名・軸名の設定だけを確かめ、仕様のやり直しには使わない。ピボットは分母を確かめる。
 
+## Desktop v17.3
+
+ツリーマップを作るときは marker に treemap、サンキーを作るときは sankey を指定する。枠に渡せる列は list_chart_settings で確認する。
+
 ## 必ず読む節
 
 MCP の対象指定と結果形式: [get_chart・get_analytics が返すデータの形](../exploratory-core/common/core-chart-reading.md)、[get_data_frame の読み方（加工の意図と標本データを両方読む）](../exploratory-core/common/core-source-reading.md)

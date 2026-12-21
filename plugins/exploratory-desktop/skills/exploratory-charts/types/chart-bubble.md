@@ -151,7 +151,7 @@
     "基準線（リファレンスライン）を追加したい依頼"
   ],
   "usable": "depends",
-  "summary": "基準線の種類の選択肢は図・軸・列の型ごとに変わるので、渡す前に list_chart_settings（setting: yReflineType / xReflineType など）で choices を確認する。bubble は features.isReferenceLineSupported=true",
+  "summary": "基準線の種類の選択肢は図・軸・列の型ごとに変わるので、渡す前に list_chart_settings（setting: yReflineType / xReflineType など）で choices を確認する",
   "in_exploratory": [
     "yReflineType / xReflineType の choices は図・軸・列の型ごとに変わる（list_chart_settings で引く）"
   ]

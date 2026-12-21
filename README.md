@@ -19,8 +19,8 @@ Find your case in the table, then follow that guide.
 
 | Plugin | Plugin name | Where it comes from |
 |---|---|---|
-| [Exploratory Server](plugins/exploratory-server/README.md) | `exploratory-server` (0.1.8) | Your AI client's official plugin directory |
-| [Exploratory Desktop](plugins/exploratory-desktop/README.md) | `exploratory` (0.1.12) | This repository's marketplace (`exploratory-io/exploratory`) |
+| [Exploratory Server](plugins/exploratory-server/README.md) | `exploratory-server` (0.1.9) | Your AI client's official plugin directory |
+| [Exploratory Desktop](plugins/exploratory-desktop/README.md) | `exploratory` (0.1.13) | This repository's marketplace (`exploratory-io/exploratory`) |
 
 The two plugins do not share tools or skills. You can install both, in any order.
 
@@ -148,10 +148,12 @@ The earlier `exploratory` plugin included both Server and Desktop. When you upda
 | Find and read | `search` lists and searches published content; `fetch` reads a note, dashboard or slide as Markdown |
 | Charts and analytics | `chart_get_data` returns the numbers behind a chart; `chart_get_image` returns the chart as an image; `analytics_get_result` returns coefficients, p-values and other results; `chart_query` filters and aggregates the data of a chart in a note, dashboard or slide on the server |
 | Data | `dataframe_get_schema` describes the columns and their approved meaning; `dataframe_preview` shows rows; `query_dataset` filters and aggregates on the server; `dataframe_export` saves a result as CSV or Parquet; `dataframe_get_wrangling` shows how a data item was built, step by step |
-| Pages | `get_page_guide` tells how to write a Page; `page_publish` publishes one HTML file that queries your data live, as a private Page; `page_update`, `page_list`, `page_get` and `page_delete` change, list, read and delete Pages |
+| Import | `dataframe_import_upload` and `dataframe_import_google_list` pick an Excel or CSV file or a Google sheet; `dataframe_import` creates a new data item from it; `dataframe_import_status` follows the import |
+| Account | `get_account_plan` shows your plan; `get_account_usage` shows how much of each limit is used |
+| Pages | `get_page_guide` tells how to write a Page; `page_publish` publishes one HTML file that queries your data live, as a private Page; `page_update`, `page_list`, `page_get`, `page_check` and `page_delete` change, list, read, check and delete Pages |
 | Set up Desktop | `desktop_mcp_setup_guide` returns the steps to connect an AI client to Exploratory Desktop |
 
-The Server MCP tools for finding, reading and querying are read-only. `dataframe_export` makes a download link that is valid for 15 minutes by default. The Page tools `page_publish`, `page_update` and `page_delete` create Pages in your account and change or delete Pages you or your team own. How many Pages you can create, and whether you can change them, depends on your plan. They need the `page:write` permission, which you approve when you sign in through the browser. If a connection lacks it, reconnect. With an API key you can still read Pages (`get_page_guide`, `page_list`, `page_get`), but not create, change or delete them.
+The Server MCP tools for finding, reading and querying are read-only. `dataframe_export` makes a download link that is valid for 15 minutes by default. The import tools create a new data item in your Data Catalog and never change an existing one. The Page tools `page_publish`, `page_update` and `page_delete` create Pages in your account and change or delete Pages you or your team own. How many Pages you can create, and whether you can change them, depends on your plan. They need the `page:write` permission, which you approve when you sign in through the browser. If a connection lacks it, reconnect. With an API key you can still read Pages (`get_page_guide`, `page_list`, `page_get`), but not create, change or delete them.
 
 The Desktop MCP tools create and edit local projects. They work with these items:
 
@@ -163,11 +165,13 @@ The Desktop MCP tools create and edit local projects. They work with these items
 Some Desktop MCP tools change or remove things:
 
 - Delete charts, analytics, notes, dashboards, steps, branches, parameters, connections, catalog items, R packages, palettes and templates.
-- Publish and unpublish notes, dashboards, data frames and projects.
+- Publish notes, dashboards, data frames, and projects. Unpublish notes, dashboards, and projects.
 - Change the Exploratory system settings with `update_system_settings`.
 - Run R code with `execute_r_script`.
 
 Review what your agent proposes before it writes. The [Exploratory MCP reference](docs/mcp.md) lists the arguments, errors and limits of the Server MCP tools. Your AI client shows the Desktop MCP tools in its tool list.
+
+With Desktop v17.3, agents can inspect project history for a recovery candidate, publish CSV and Excel files to the local Data Catalog, and edit specific parts of existing notes and dashboards.
 
 ## Settings (Claude Code)
 
@@ -282,9 +286,9 @@ Terms: https://exploratory.io/terms
 
 Do not put tokens or passwords into prompts or files. The plugin does not pass a token. The relay reads its own credentials.
 
-The Desktop MCP marks delete operations (`delete_*`, `unpublish`) and publish operations (`publish_*`: `publish_note`, `publish_dashboard`, `publish_data_frame`, `publish_project`) with `destructiveHint`. This is only a hint. A client that honors it can ask you to confirm. This depends on the client and your permission settings. Copying to another project is not marked.
+Desktop v17.3 asks for approval on every delete, publish, unpublish, and restore from history. It also asks before saving changes to notes, dashboards, charts, and analytics that a person created. If an operation requires missing R packages, Desktop asks once, installs the packages after approval, and continues.
 
-Exploratory Desktop also asks you to confirm before it runs a high-risk call. You can skip this in **System Settings > MCP / CLI** with the two switches **Run changes, deletions and publishing without asking** and **Run code and AI processing without asking**.
+For other high-risk operations, the approval settings are in **System Settings > MCP / CLI**. For example, the **Run code and AI processing without asking** switch also applies to R package installation.
 
 To report a vulnerability, see [SECURITY.md](SECURITY.md).
 

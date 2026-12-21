@@ -19,8 +19,8 @@
 
 | プラグイン | プラグイン名 | 入手先 |
 |---|---|---|
-| [Exploratory Server](plugins/exploratory-server/README.md) | `exploratory-server`（0.1.8） | 各 AI クライアントの公式のプラグイン一覧 |
-| [Exploratory Desktop](plugins/exploratory-desktop/README.md) | `exploratory`（0.1.12） | このリポジトリのマーケットプレイス（`exploratory-io/exploratory`） |
+| [Exploratory Server](plugins/exploratory-server/README.md) | `exploratory-server`（0.1.9） | 各 AI クライアントの公式のプラグイン一覧 |
+| [Exploratory Desktop](plugins/exploratory-desktop/README.md) | `exploratory`（0.1.13） | このリポジトリのマーケットプレイス（`exploratory-io/exploratory`） |
 
 2 つのプラグインは、ツールもスキルも重なりません。両方を、どちらの順番でも入れられます。
 
@@ -148,10 +148,12 @@ AI ツールが初めて接続すると、Exploratory Desktop に許可を求め
 | 探す・読む | `search` でパブリッシュされたコンテンツを一覧・検索し、`fetch` でノート・ダッシュボード・スライドを Markdown で読む |
 | チャート・アナリティクス | `chart_get_data` でチャートの数値、`chart_get_image` でチャートの画像、`analytics_get_result` で係数や P 値などの結果を取り、`chart_query` でノート・ダッシュボード・スライドの中のチャートのデータをサーバー上で絞り込み・集計する |
 | データ | `dataframe_get_schema` で列の説明と承認された意味、`dataframe_preview` で行、`query_dataset` でサーバー上の絞り込みと集計、`dataframe_export` で結果を CSV か Parquet に保存し、`dataframe_get_wrangling` でデータがどう作られたかをステップごとに見ます |
-| ページ | `get_page_guide` でページの書き方、`page_publish` でデータをその場で問い合わせる 1 つの HTML ファイルを非公開のページとして公開、`page_update`・`page_list`・`page_get`・`page_delete` でページの変更・一覧・読み取り・削除を行う |
+| インポート | `dataframe_import_upload` と `dataframe_import_google_list` で Excel か CSV ファイル、Google スプレッドシートを選び、`dataframe_import` で新しいデータを作り、`dataframe_import_status` で状態を確かめる |
+| アカウント | `get_account_plan` でプランの内容、`get_account_usage` で上限ごとの使用量を見る |
+| ページ | `get_page_guide` でページの書き方、`page_publish` でデータをその場で問い合わせる 1 つの HTML ファイルを非公開のページとして公開、`page_update`・`page_list`・`page_get`・`page_check`・`page_delete` でページの変更・一覧・読み取り・点検・削除を行う |
 | Desktop の設定 | `desktop_mcp_setup_guide` で、AI クライアントを Exploratory Desktop につなぐ手順を返す |
 
-Server MCP のうち、探す・読む・問い合わせるツールは読み取り専用です。`dataframe_export` は、ダウンロードリンクを作ります（既定で 15 分間有効）。ページのツール `page_publish`・`page_update`・`page_delete` は、自分のアカウントにページを作成し、自分またはチームのページを変更・削除します。作れるページの数と変更できるかどうかは、プランによります。ブラウザでサインインするときに承認する `page:write` の権限が必要です。権限の無い接続は、つなぎ直してください。API キーでも、ページを読むこと（`get_page_guide`・`page_list`・`page_get`）はできますが、作成・変更・削除はできません。
+Server MCP のうち、探す・読む・問い合わせるツールは読み取り専用です。`dataframe_export` は、ダウンロードリンクを作ります（既定で 15 分間有効）。インポートのツールは Data Catalog に新しいデータを作り、既存のデータは変更しません。ページのツール `page_publish`・`page_update`・`page_delete` は、自分のアカウントにページを作成し、自分またはチームのページを変更・削除します。作れるページの数と変更できるかどうかは、プランによります。ブラウザでサインインするときに承認する `page:write` の権限が必要です。権限の無い接続は、つなぎ直してください。API キーでも、ページを読むこと（`get_page_guide`・`page_list`・`page_get`）はできますが、作成・変更・削除はできません。
 
 Desktop MCP のツールは、手元のプロジェクトを作成・編集します。対象は次のとおりです。
 
@@ -163,11 +165,13 @@ Desktop MCP のツールは、手元のプロジェクトを作成・編集し�
 Desktop MCP のツールには、変更や削除を伴うものがあります。
 
 - チャート・アナリティクス・ノート・ダッシュボード・ステップ・ブランチ・パラメータ・接続・カタログのアイテム・R パッケージ・パレット・テンプレートの削除
-- ノート・ダッシュボード・データフレーム・プロジェクトの公開と、公開の取り消し
+- ノート・ダッシュボード・データフレーム・プロジェクトの公開。ノート・ダッシュボード・プロジェクトの公開の取り消し
 - `update_system_settings` による Exploratory のシステム設定の変更
 - `execute_r_script` による R の実行
 
 書き込みの前に、エージェントの提案を確認してください。[Exploratory MCP リファレンス](docs/mcp.ja.md)には、Server MCP のツールについて、引数・エラー・制限を載せています。Desktop MCP のツールは、AI クライアントが表示するツール一覧で確認できます。
+
+Desktop v17.3 では、プロジェクトの履歴から復元候補を調べたり、CSV や Excel ファイルをローカルのデータカタログにパブリッシュしたりできます。既存のノートやダッシュボードでは、直したい箇所だけを差し替えられます。
 
 ## 設定（Claude Code）
 
@@ -282,9 +286,9 @@ https://exploratory.io/ の右下のチャットか、support@exploratory.io へ
 
 トークンやパスワードを、プロンプトやファイルに書かないでください。プラグインはトークンを渡しません。中継が自分で認証情報を読みます。
 
-Desktop MCP は、削除する操作（`delete_*`、`unpublish`）と公開する操作（`publish_*`: `publish_note`・`publish_dashboard`・`publish_data_frame`・`publish_project`）に `destructiveHint` を付けています。これは目印にすぎません。目印に従うクライアントは、実行前に確認を求めることがあります。確認の有無は、クライアントと権限の設定で変わります。別のプロジェクトへコピーする操作には付けていません。
+Desktop v17.3 では、削除、パブリッシュとその取り消し、履歴からの復元を行うときは、その都度 Desktop の画面で確認します。利用者が作成したノート、ダッシュボード、チャート、アナリティクスへの変更にも確認が必要です。R パッケージが足りないときは、Desktop で一度確認したあと、必要なパッケージをインストールして処理を続けます。
 
-Exploratory Desktop 自身も、リスクの高い呼び出しを実行する前に確認します。**システム設定 > MCP / CLI** の 2 つのスイッチ「削除・パブリッシュ・設定の変更を確認なしで実行する」「コード実行・AI処理を確認なしで実行する」で省けます。
+その他のリスクの高い操作については、**システム設定 > MCP / CLI** で確認の設定を変えられます。例えば「コード実行・AI処理を確認なしで実行する」は、R パッケージをインストールするときにも適用されます。
 
 脆弱性を見つけたときは、[SECURITY.md](SECURITY.md)（英語のみ）に従って報告してください。
 

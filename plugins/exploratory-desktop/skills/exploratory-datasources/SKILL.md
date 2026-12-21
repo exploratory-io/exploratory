@@ -11,6 +11,10 @@ exploratory-desktop が使えない・エラーのときは、~/.exploratory・t
 
 始める前に、取り込む元の種類（ファイル・API・OAuth・DB）と、データソースの種類（get_data_source_params の種類一覧）で足りるかを決める。画面で取り込めるものは create_data_source の file（Excel は sheet も）か source で渡し、r_script は画面に無いものだけにする。接続を作る・確かめるときは、../exploratory-dashboards/common/dashboard-common.md の Connections の節を読む。
 
+## Desktop v17.3
+
+CSV や Excel ファイルをローカルのデータカタログにパブリッシュするには、publish_file_to_catalog の file_path に絶対パスを渡す。Excel のシートは sheet で指定する。同じファイルをパブリッシュすると既存の項目が更新される。実行前に Desktop の画面で利用者が承認する。
+
 ## 必ず読む節
 
 MCP の対象指定と結果形式: [get_data_frame の読み方（加工の意図と標本データを両方読む）](../exploratory-core/common/core-source-reading.md)

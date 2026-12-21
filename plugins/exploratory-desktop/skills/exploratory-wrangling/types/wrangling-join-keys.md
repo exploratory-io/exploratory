@@ -15,3 +15,6 @@
 
 Wrong example: joining on an unconfirmed key just because the column names are similar
 Wrong example: asking the user to choose when there is only 1 partner and making the user wait
+
+
+左結合と内部結合で、結合先に同じキーの行が複数ある場合は、加工ステップの join に multiple を指定できる。all（既定）は一致したすべての行を残す。first は最初、last は最後、any はいずれか 1 行を残す。any ではどの行が選ばれるかは決まっていない。

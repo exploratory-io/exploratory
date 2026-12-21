@@ -27,9 +27,9 @@ The contents vary by chart type, so do not decide from the type alone.
     It is the row count after the chart aggregated
 - When dataNote says 「**全部ではない可能性がある**」
   - Do not count totals, averages, composition ratios, or counts from these rows.
-    If you need numbers, compute them with execute_r_script
+    If you need numbers, take them from get_chart_data or profile_data_frame; use execute_r_script only when those results do not contain the number
 - When dataNote says 「**集計前の生の行です**」 or 「**ビンごとの件数は入っていません**」
   - Histograms and density curves fall under this. Neither the bin heights on the screen nor the curve values are
-    contained anywhere. **If you state counts, ratios, or medians, count them with execute_r_script**
+    contained anywhere. **If you state counts, ratios, or medians, take them from get_chart_data or profile_data_frame, and use execute_r_script only when those results do not contain them**
 - When dataNote says 「**転送の上限で途中までです**」
   - The rows are cut off partway. Do not count totals or counts

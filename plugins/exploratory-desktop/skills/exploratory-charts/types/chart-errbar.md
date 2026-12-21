@@ -151,7 +151,7 @@
     "信頼区間を可視化したい依頼（「エラーバーを出して」「信頼区間を見せて」等）"
   ],
   "usable": true,
-  "summary": "errbar は 1 行 1 観測の生データが前提。既に集計済みの行数の少ないデータなら errbar-agg（chart-errbar-agg.yaml）を使う",
+  "summary": "errbar は 1 行 1 観測の生データが前提。既に集計済みの行数の少ないデータなら errbar-agg を使う",
   "options": [
     "エラーバー（生データ）: 1 行が 1 観測対象であることが前提",
     "エラーバー（集計済データ）: 既に日次集計等をされた行数の少ないデータのとき"
@@ -161,7 +161,7 @@
     "生データを集計済みの粒度のまま信頼区間を計算すると、サンプルサイズが実際の観測数より少なく見積もられ、区間の幅が不当に広くなる"
   ],
   "in_exploratory": [
-    "marker: errbar（生データ）/ errbar-agg（集計済データ）。どちらも list_chart_settings の marker に指定できる",
+    "marker: errbar（生データ）/ errbar-agg（集計済データ）",
     "Y 軸にロジカル型（TRUE/FALSE）の列を割り当てると、割合の対象（分母）は既定で X 軸のグループになる"
   ],
   "does_not_apply_when": [
@@ -177,7 +177,7 @@
     "基準線（リファレンスライン）を追加したい依頼"
   ],
   "usable": "depends",
-  "summary": "基準線の種類の選択肢は図・軸・列の型ごとに変わるので、渡す前に list_chart_settings（setting: yReflineType / xReflineType など）で choices を確認する。errbar は features.isReferenceLineSupported=true",
+  "summary": "基準線の種類の選択肢は図・軸・列の型ごとに変わるので、渡す前に list_chart_settings（setting: yReflineType / xReflineType など）で choices を確認する",
   "in_exploratory": [
     "yReflineType / xReflineType の choices は図・軸・列の型ごとに変わる（list_chart_settings で引く）"
   ]

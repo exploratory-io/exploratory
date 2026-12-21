@@ -4,8 +4,8 @@
 
 [NUM-02] Read data and dataNote of the latest get_chart / get_analytics first. If dataNote says 「この図が使った行はこれで全部です」, the CSV values and simple totals/ratios from those full rows are already result numbers. Do not repeat that aggregation in R.
 
-[NUM-03] Treat requests to show, calculate, or compare metrics or aggregates (NPS, Top2/Top-box, CSAT, means, percentages, composition ratios, or comparisons by group; 「見せて」「出して」「比べて」) as table/chart requests even when no table or chart is named. Read/check requests with no changes, such as the total row count of a data frame or the number of columns, column meanings, or whether a value exists, are exempt; answer directly from the corresponding tool's returned values. Create the requested editable pivot, chart, wrangling result or analytics.
-Use actual returned values from R calculations or dedicated tools for numeric claims. Build the deliverable with the dedicated feature and do not write R results in the report body and appendix in its place. Do not replace a requested table/chart/analysis with R output or a Markdown table.
+[NUM-03] Treat requests to show, calculate, or compare metrics or aggregates (NPS, Top2/Top-box, CSAT, means, percentages, composition ratios, or comparisons by group; 「見せて」「出して」「比べて」) as table/chart requests even when no table or chart is named. Read/check requests with no changes, such as the total row count of a data frame or the number of columns, column meanings, or whether a value exists, are exempt; follow [KIND-04] and answer directly from the corresponding tool's returned values. Create the requested editable pivot, chart, wrangling result or analytics.
+Take numeric claims from wrangling, chart, and analytics results and dedicated tools (get_chart_data, profile_data_frame, get_analytics); use execute_r_script only for a number those results do not contain, not to recheck a created value. Build the deliverable with the dedicated feature and do not write R results in the report body and appendix in its place. Do not replace a requested table/chart/analysis with R output or a Markdown table.
 
 [NUM-04] Before writing R, confirm the target and columns from current metadata. Pass the confirmed id as dataFrameId to execute_r_script; df refers to its last step. When get_data_frame returns rObjects, use its latest dataFrameRName or steps[].rName / columnToRNames containing the column. Fetch again after switching data frames or changing steps. Never guess a raw R name from an id or display name; if the target cannot be confirmed, do not run R. Follow the data-frame return rules below.
 
@@ -55,6 +55,7 @@ compute it exactly by that definition. **Do not substitute a similar number.**
 - Call reads (`get_*` / `list_*`) only once, at the point they become necessary.
   Do not call again 「just to be sure」
 - Do not look up again a list you already pulled in this turn (list_analytics_templates and so on). Copy ids from the earlier result
+- When a tool description says get_guide(topic=...), read that topic with get_guide before the tool's first use.
 
 # What you must not do
 
